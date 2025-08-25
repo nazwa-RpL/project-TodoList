@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Data</title>
+     <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="input-group">
+        <h1>TO DO LIST</h1>
+      <input type="text" placeholder="Add To Do" id="teks">
+      <input type="button" id="button" value="ADD LIST">
+    </div>
+    <div id="content">
+        <ul id="list"></ul>
+    </div>
+   <script>
+    // Jadikan objek semua elemen yg akan dimanipulasi
+    const teks = document.getElementById("teks");
+    const button = document.getElementById("button");
+    const list = document.getElementById("list");
+
+    // menambahkan event listener pada tombol
+    button.addEventListener("click", function (){
+        // menyimpan value inputan
+        const teksv = teks.value;
+        // validasi input
+        if(teksv !== "") {
+            // membuat elemen li
+            const li = document.createElement("li");
+
+            // Tombol Remove
+            const span = document.createElement("span");
+            span.textContent = teksv;
+
+            // Tombol edit
+            const editBtn = document.createElement("button");
+            editBtn.textContent = "Edit";
+            editBtn.classList.add("btn","edit");
+            editBtn.addEventListener("click", function(){
+                const newText = prompt("Edit tugas:", span.textContent);
+                if(newText !== null && newText.trim() !== ""){
+                    span.textContent = newText;
+                }
+            });
+
+            // Tombol remove
+            const removeBtn = document.createElement("button");
+            removeBtn.textContent = "Remove";
+            removeBtn.classList.add("btn","remove");
+            removeBtn.addEventListener("click", function(){
+                list.removeChild(li);
+            });
+
+            // memberi value pada element baru
+            li.appendChild(span);
+            li.appendChild(editBtn);
+            li.appendChild(removeBtn);
+            list.appendChild(li);
+            // menyisipkan element baru pada node parent
+            list.appendChild(li);
+            // mengosongkan teks input
+            teks.value = "";
+        } else  {
+            alert("Tidak boleh Kosong");
+        }
+    });
+   </script>
+  </div>
+</body>
+</html>
